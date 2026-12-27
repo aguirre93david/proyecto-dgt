@@ -17,6 +17,7 @@ __pycache__/
 *.pbix
 *.pbit
 *.txt
+!requirements.txt
 *.csv
 datos_originales/
 

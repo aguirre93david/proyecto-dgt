@@ -1,12 +1,17 @@
 import duckdb
+from config_loader import get_paths
 
-print("Conectando a la base de datos...")
-con = duckdb.connect(r"E:\Proyecto_DGT\datos_vehiculos.db")
+paths = get_paths()
+base_datos = str(paths["db_local"])
+archivo_parquet = paths["parquet_matriculaciones"]
+archivo_parquet.parent.mkdir(parents=True, exist_ok=True)
+parquet_sql = archivo_parquet.as_posix()
 
-print("Exportando 19 millones de filas a Parquet (esto tardará unos segundos)...")
-con.execute(
-    r"COPY matriculaciones TO 'E:\Proyecto_DGT\matriculaciones_clean.parquet' (FORMAT PARQUET)"
-)
+print(f"Conectando a la base de datos: {base_datos}")
+con = duckdb.connect(base_datos)
+
+print("Exportando filas a Parquet...")
+con.execute(f"COPY matriculaciones TO '{parquet_sql}' (FORMAT PARQUET)")
 
 con.close()
-print("¡Éxito absoluto! Archivo 'matriculaciones_clean.parquet' creado.")
+print(f"¡Éxito! Archivo Parquet creado en: {archivo_parquet}")

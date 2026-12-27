@@ -1,0 +1,6 @@
+# Configuración de ejemplo para proyecto-dgt (rutas portables despacho / portátil)
+# Copiar como config.local.yaml y ajustar rutas locales si cambia la letra de unidad.
+ruta_historico_txt: "C:/Proyectos_Datos/00_raw_compartido/dgt_historico_txt"
+ruta_datos_salida: "C:/Proyectos_Datos/01_dgt"
+ruta_db_local: "E:/local_db/datos_vehiculos.db"
+ruta_miteco_csv: "C:/Proyectos_Datos/03_recarga_espana/datos/originales"

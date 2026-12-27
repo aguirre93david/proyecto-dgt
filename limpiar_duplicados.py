@@ -1,10 +1,10 @@
-import os
 import duckdb
+from config_loader import get_paths
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-base_datos = os.path.join(BASE_DIR, "datos_vehiculos.db")
+paths = get_paths()
+base_datos = str(paths["db_local"])
 
-print("Conectando a la base de datos...")
+print(f"Conectando a la base de datos: {base_datos}")
 con = duckdb.connect(base_datos)
 
 print("Vaciando tablas para recarga masiva...")

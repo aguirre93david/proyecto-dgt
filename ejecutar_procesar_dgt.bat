@@ -7,12 +7,16 @@ echo        PROCESANDO MATRICULACIONES DGT (INCREMENTAL)
 echo ========================================================
 echo.
 
-:: Cambiar al disco y directorio del proyecto
-E:
-cd "E:\Proyecto_DGT"
+:: Cambiar al directorio donde reside este script
+cd /d "%~dp0"
 
-:: Ejecutar el script usando el ejecutable exacto de Python de tu entorno
-"C:\Users\kano_\AppData\Local\Python\pythoncore-3.14-64\python.exe" "E:\Proyecto_DGT\procesar_dgt.py"
+:: Ejecutar el script usando el entorno virtual limpio local
+set "VENV_PYTHON=E:\venvs\proyecto_dgt\Scripts\python.exe"
+if not exist "%VENV_PYTHON%" (
+    echo [ERROR] No se encontro el entorno virtual en %VENV_PYTHON%
+    exit /b 1
+)
+"%VENV_PYTHON%" "%~dp0procesar_dgt.py"
 
 echo.
 echo ========================================================

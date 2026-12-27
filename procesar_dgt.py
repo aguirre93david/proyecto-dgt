@@ -6,17 +6,23 @@ import pandas as pd
 import numpy as np
 import duckdb
 
-# =============================================================================
-# 1. CONFIGURACIÓN DE ENTORNO Y RUTAS
-# =============================================================================
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-carpeta_nuevos_datos = os.path.join(BASE_DIR, "datos_originales")
-carpeta_historico = os.path.join(carpeta_nuevos_datos, "Historico")
-base_datos = os.path.join(BASE_DIR, "datos_vehiculos.db")
-archivo_parquet_final = os.path.join(BASE_DIR, "matriculaciones_clean.parquet")
+from config_loader import get_paths
 
-# Garantizar la existencia del directorio de archivado
+# =============================================================================
+# 1. CONFIGURACIÓN DE ENTORNO Y RUTAS (PORTABLES VÍA config.local.yaml)
+# =============================================================================
+PATHS = get_paths()
+BASE_DIR = str(PATHS["base_dir"])
+carpeta_nuevos_datos = str(PATHS["nuevos_datos"])
+carpeta_historico = str(PATHS["historico_txt"])
+base_datos = str(PATHS["db_local"])
+archivo_parquet_final = str(PATHS["parquet_matriculaciones"])
+archivo_parquet_sql = PATHS["parquet_matriculaciones"].as_posix()
+
+# Garantizar la existencia de directorios necesarios
 os.makedirs(carpeta_historico, exist_ok=True)
+os.makedirs(os.path.dirname(base_datos), exist_ok=True)
+os.makedirs(os.path.dirname(archivo_parquet_final), exist_ok=True)
 
 # -----------------------------------------------------------------------------
 # Posiciones de corte de ancho fijo según especificación (formato 0-indexed de Python)
@@ -369,7 +375,7 @@ if forzar_parquet:
 # =============================================================================
 if forzar_parquet or not os.path.exists(archivo_parquet_final):
     print(f"\nGenerando/Actualizando archivo Parquet en {archivo_parquet_final}...")
-    con.execute(f"COPY matriculaciones TO '{archivo_parquet_final}' (FORMAT PARQUET);")
+    con.execute(f"COPY matriculaciones TO '{archivo_parquet_sql}' (FORMAT PARQUET);")
     print(f"¡Éxito! Archivo Parquet actualizado.")
 else:
     print("\nNo se detectaron nuevos registros; el archivo Parquet permanece inalterado.")

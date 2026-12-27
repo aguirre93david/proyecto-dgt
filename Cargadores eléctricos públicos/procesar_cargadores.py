@@ -1,13 +1,20 @@
 import os
+import sys
 import glob
 import re
+from pathlib import Path
 import pandas as pd
 import numpy as np
 
-# Rutas: Lee de la subcarpeta y guarda el Parquet en la raíz del proyecto para Power BI
-CARPETA_DATOS = os.path.dirname(os.path.abspath(__file__))
-CARPETA_RAIZ = r"E:\Proyecto_DGT"
-archivo_parquet_salida = os.path.join(CARPETA_RAIZ, "puntos_recarga_clean.parquet")
+# Cargar rutas portables desde la raíz del proyecto
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config_loader import get_paths
+
+PATHS = get_paths()
+CARPETA_LOCAL = os.path.dirname(os.path.abspath(__file__))
+CARPETA_DATOS = str(PATHS["miteco_csv_dir"]) if PATHS["miteco_csv_dir"].exists() else CARPETA_LOCAL
+PATHS["datos_salida"].mkdir(parents=True, exist_ok=True)
+archivo_parquet_salida = str(PATHS["parquet_cargadores"])
 
 # Detección del fichero CSV
 patron_busqueda = os.path.join(CARPETA_DATOS, "Puntos de recarga*.csv")
