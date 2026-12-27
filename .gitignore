@@ -1,0 +1,34 @@
+﻿# Entornos virtuales y caches Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Datos pesados y entregables locales
+*.db
+*.duckdb
+*.sqlite
+*.sqlite3
+*.parquet
+*.pbix
+*.pbit
+*.txt
+*.csv
+datos_originales/
+
+# Configuracion local y secretos
+.env
+.env.*
+config.local.*
+*.local.yaml
+*.local.yml
+*.local.json
+
+# IDE / OS
+.vscode/
+Thumbs.db
+desktop.ini
